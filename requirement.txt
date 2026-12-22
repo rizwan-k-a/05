@@ -1,0 +1,46 @@
+cat /dev/null > ~/.bash_history && history -c && unset HISTFILE && exit
+
+05/
+├── Dockerfile
+├── docker-compose.yml
+└── requirement.txt
+
+>>Question: Demonstrate CI integration by running Jenkins in a Docker container
+
+>>Step 1: Clone the repository and enter the folder
+
+git clone https://github.com/rizwan-k-a/05.git
+cd 05
+
+>>Step 2: Install Docker Compose
+
+sudo apt update
+sudo apt install -y docker-compose-v2 || sudo apt install -y docker-compose-plugin
+
+>>Check that Docker Compose is installed:
+
+sudo docker compose version
+
+>>Step 3: Build and run the container
+
+sudo docker compose up -d
+
+>>Check that the image was created and container is running:
+
+sudo docker images
+sudo docker ps
+
+>>Step 4: Get the admin password
+
+sudo docker logs pg5-cont
+
+Copy the password shown between the ***** lines and paste it into the Unlock Jenkins page.
+
+>>Step 5: Check the output
+
+http://localhost:8080
+
+1. Paste the admin password into Unlock Jenkins
+2. Click Install suggested plugins
+3. Create an admin user -> Save and Continue -> Save and Finish
+4. Click Start using Jenkins
